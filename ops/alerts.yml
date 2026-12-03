@@ -1,0 +1,58 @@
+groups:
+  - name: tourism_platform_alerts
+    rules:
+      - alert: ApiDown
+        expr: up{job="tourism-api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "tourism-api is not being scraped"
+          description: "Prometheus has failed to scrape api:4520/api/metrics for 2 minutes."
+
+      - alert: HighHttp5xxRate
+        expr: |
+          sum(rate(tourism_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(tourism_http_requests_total[5m])), 1e-9) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API 5xx error rate above 5%"
+          description: "More than 5% of API responses were 5xx over the last 5 minutes."
+
+      - alert: DatabaseUnhealthy
+        expr: tourism_dependency_up{dependency="postgres"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgreSQL health check failing"
+          description: "/api/healthz reports the database as down."
+
+      - alert: MediaScanFailures
+        expr: increase(tourism_media_scan_failed_total[15m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Media scan jobs are failing"
+          description: "More than 5 media-scan jobs failed in 15 minutes (ClamAV down or R2 unreachable)."
+
+      - alert: MediaScanQueueLag
+        expr: tourism_queue_waiting_jobs{queue="media-scan"} > 50
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "media-scan queue backlog"
+          description: "More than 50 uploads have waited for a ClamAV scan for 10 minutes."
+
+      - alert: ClamavUnreachable
+        expr: tourism_clamav_up == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Worker cannot reach clamd"
+          description: "The worker's clamd PING probe has failed for 5 minutes."

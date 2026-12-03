@@ -1,0 +1,3 @@
+[install]
+# Hoisted layout keeps a single copy of elysia/drizzle so Eden Treaty types line up across workspaces.
+linker = "hoisted"

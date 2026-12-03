@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    project: tourism-platform
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # API process metrics (prom-client) — reachable only on the internal `app` network.
+  - job_name: tourism-api
+    metrics_path: /api/metrics
+    static_configs:
+      - targets: ["api:4520"]
+
+  # OTLP metrics pushed by api + worker, re-exported by the collector (namespace `tourism`).
+  - job_name: otel-collector
+    static_configs:
+      - targets: ["otel-collector:8889"]

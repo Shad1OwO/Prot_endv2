@@ -1,0 +1,33 @@
+# Build context for apps/{web,api,worker}/Dockerfile (context = repo root).
+# Keep secrets, local env files and host-built artefacts out of every image.
+.git
+.gitignore
+.claude
+**/node_modules
+**/.next
+**/out
+**/dist
+**/coverage
+**/*.tsbuildinfo
+**/*.log
+**/.DS_Store
+
+# Secrets are mounted at runtime via Docker secrets, never baked in.
+secrets
+.env
+.env.*
+!.env.example
+
+# Tests and tooling are not needed at runtime.
+**/test
+**/*.test.ts
+**/*.test.tsx
+
+# Deploy / ops files are read by compose on the host, not by images.
+compose.yml
+ops
+scripts
+deploy.md
+Prompt.md
+SPEC_DETAILED.md
+.dockerignore

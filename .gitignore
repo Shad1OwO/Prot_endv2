@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.log
+.env
+.env.local
+.env.*.local
+secrets/*
+!secrets/.gitkeep
+!secrets/README.md
+.DS_Store
+*.tsbuildinfo
+.cache/

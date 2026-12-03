@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+ * Palette: a misty jungle-green neutral system. The six region colours are the
+ * only chromatic accents; marigold is reserved for money (prices, budgets).
+ */
+@theme {
+  --color-mist: #f2f5f3;
+  --color-mist-deep: #e6ece8;
+  --color-ink: #13261e;
+  --color-ink-soft: #2a4036;
+  --color-muted: #5e6e66;
+  --color-line: #d6e0da;
+  --color-surface: #ffffff;
+  --color-marigold: #e3a21a;
+  --color-marigold-deep: #9a6a05;
+  --color-marigold-soft: #fbf1d9;
+  --color-danger: #b42318;
+  --color-danger-soft: #fdecea;
+  --color-ok: #0f7b4b;
+  --color-ok-soft: #e3f4ea;
+
+  --color-region-north: #10b981;
+  --color-region-northeast: #f59e0b;
+  --color-region-central: #3b82f6;
+  --color-region-east: #06b6d4;
+  --color-region-west: #8b5cf6;
+  --color-region-south: #f43f5e;
+
+  --color-budget-stay: #13261e;
+  --color-budget-food: #e3a21a;
+  --color-budget-transport: #5e6e66;
+  --color-budget-activities: #8fb3a0;
+  --color-budget-other: #c9d6ce;
+
+  --radius-panel: 1.25rem;
+  --shadow-lift: 0 1px 0 rgb(19 38 30 / 0.06), 0 8px 24px -12px rgb(19 38 30 / 0.25);
+}
+
+@theme inline {
+  --font-sans: var(--font-plex-thai), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anuphan), var(--font-plex-thai), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 8rem;
+  }
+  body {
+    background: var(--color-mist);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-marigold-soft);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Contour-line texture for placeholder covers and the hero backdrop. */
+@utility contour {
+  background-image: repeating-radial-gradient(
+    circle at 30% 120%,
+    transparent 0 14px,
+    rgb(255 255 255 / 0.16) 14px 15px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

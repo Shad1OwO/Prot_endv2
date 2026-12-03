@@ -1,0 +1,21 @@
+{
+  "name": "tourism-platform",
+  "private": true,
+  "type": "module",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev:api": "bun --filter @tourism/api dev",
+    "dev:worker": "bun --filter @tourism/worker dev",
+    "dev:web": "bun --filter @tourism/web dev",
+    "db:migrate": "bun --filter @tourism/db migrate",
+    "db:seed": "bun --filter @tourism/db seed",
+    "map:build": "bun --filter @tourism/shared map:build",
+    "typecheck": "bun --filter '*' typecheck",
+    "test": "bun test packages apps/api apps/worker",
+    "build:web": "bun --filter @tourism/web build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/bun": "latest"
+  }
+}
